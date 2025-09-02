@@ -1,0 +1,33 @@
+<?
+extract($_REQUEST);
+session_start();
+include 'dilg/cnt/join.php';
+date_default_timezone_set('Asia/Kolkata');
+$currentDate = date('Y-m-d');
+$ID = $_POST['id'];
+$Usertype=$_SESSION['USERTYPE'];
+
+
+$sql_product=mysqli_query($conn,"select * from  stock where  category_name='".$_POST['category_name']."' group by product_name ORDER BY product_name asc");  
+?>
+<select class="multiple-select" name="product_name" id="product_name"  required>
+<?if(mysqli_num_rows($sql_product) !='0'){?>
+
+<option value="">Select Product</option>
+<?
+while($row_product=mysqli_fetch_array($sql_product))
+{
+?>
+<option value="<?=$row_product['product_id']?>" <? if($row_product['product_id'] == $product_name ) { ?>selected
+<? } ?> ><?=$row_product['product_name'];?></option>
+<?
+} }else{
+	?>
+		<option value=''>No Product Found</option>
+<? } ?></select><script>$('.multiple-select').select2({
+    theme: 'bootstrap4',
+    width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' : 'style',
+    placeholder: $(this).data('placeholder'),
+	// maximumSelectionLength: 1,
+    allowClear: Boolean($(this).data('allow-clear')),
+});</script> 
